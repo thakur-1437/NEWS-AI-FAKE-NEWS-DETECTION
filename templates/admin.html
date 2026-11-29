@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | NEWS AI</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .login-box {
+            background: #172944;
+            padding: 35px;
+            width: 320px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        input {
+            width: 90%;
+            padding: 13px;
+            margin: 12px 0;
+            border: none;
+            border-radius: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #0284c7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .error {
+            color: #f87171;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h1>NEWS AI</h1>
+    <h3>Admin Login</h3>
+
+    <form action="/admin" method="POST">
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Admin Username"
+            required
+        >
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Admin Password"
+            required
+        >
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <p><a href="/" style="color:#38bdf8;">Back to Home</a></p>
+    <p>
+    <a href="/forgot-password" style="color:#38bdf8;">
+        Forgot Password?
+    </a>
+</p>
+
+</div>
+
+</body>
+</html>

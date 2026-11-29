@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEWS AI | Activity Intelligence</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #11110f;
+    color: #f5f1e9;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: #191917;
+    border-right: 1px solid #30302b;
+    padding: 28px 18px;
+    flex-shrink: 0;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.brand span {
+    color: #ff7139;
+}
+
+.sidebar small {
+    color: #777;
+}
+
+.side-title {
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 38px 10px 15px;
+}
+
+.sidebar a {
+    display: block;
+    color: #c4c0b8;
+    text-decoration: none;
+    padding: 13px;
+    margin: 7px 0;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #ff7139;
+    color: white;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 32px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.muted {
+    color: #89877f;
+}
+
+.admin-tag {
+    background: #24241f;
+    border: 1px solid #414037;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #25231f, #191917);
+    border: 1px solid #494034;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero:after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: -50px;
+    top: -60px;
+    border: 25px solid rgba(255,113,57,.10);
+    border-radius: 50%;
+}
+
+.eyebrow {
+    color: #ff8a58;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin: 13px 0;
+}
+
+.hero p {
+    color: #aaa69d;
+    line-height: 1.7;
+    max-width: 600px;
+}
+
+.status {
+    display: inline-block;
+    color: #80d6a5;
+    background: #183327;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    background: #1c1c19;
+    border: 1px solid #35342d;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.stat-label {
+    color: #99958b;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.stat h2 {
+    font-size: 35px;
+    margin: 14px 0 5px;
+}
+
+.orange {
+    color: #ff7139;
+}
+
+.green {
+    color: #72d49c;
+}
+
+.panel {
+    background: #1c1c19;
+    border: 1px solid #35342d;
+    padding: 25px;
+    border-radius: 13px;
+    margin-bottom: 25px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.panel-heading h2 {
+    font-size: 19px;
+    margin: 0;
+}
+
+.search-form {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+input {
+    padding: 12px 14px;
+    background: #11110f;
+    border: 1px solid #444238;
+    color: white;
+    border-radius: 7px;
+    min-width: 220px;
+}
+
+button, .btn {
+    padding: 12px 16px;
+    background: #ff7139;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+button:hover, .btn:hover {
+    background: #e85a27;
+}
+
+.btn-dark {
+    background: #303029;
+    border: 1px solid #48473e;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th {
+    padding: 15px 12px;
+    text-align: left;
+    background: #25251f;
+    color: #aaa69c;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+td {
+    padding: 17px 12px;
+    border-bottom: 1px solid #34342d;
+    color: #e2ded5;
+    font-size: 13px;
+}
+
+tr:hover td {
+    background: #24241f;
+}
+
+.activity-badge {
+    display: inline-block;
+    background: #30271f;
+    color: #ffad7f;
+    border: 1px solid #60402d;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.login-badge {
+    background: #183327;
+    border-color: #285a3e;
+    color: #72d49c;
+}
+
+.user-name {
+    color: #ff9869;
+    font-weight: bold;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #99958b;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.danger {
+    background: #702b24;
+    border: 1px solid #a34436;
+}
+
+.danger:hover {
+    background: #a34436;
+}
+
+.footer {
+    text-align: center;
+    color: #77746b;
+    font-size: 12px;
+    padding: 25px;
+}
+
+@media(max-width: 850px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .side-title {
+        margin-top: 20px;
+    }
+
+    .main {
+        padding: 18px;
+    }
+}
+
+@media(max-width: 550px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+    <div class="brand">NEWS<span>AI.</span></div>
+    <small>ADMIN COMMAND CENTER</small>
+
+    <div class="side-title">WORKSPACE</div>
+
+    <nav>
+        <a href="/admin-panel">▦ &nbsp; Overview</a>
+        <a href="/dashboard">◫ &nbsp; Analytics</a>
+        <a href="/history">▤ &nbsp; Prediction History</a>
+    </nav>
+
+    <div class="side-title">SECURITY & MANAGEMENT</div>
+
+    <nav>
+        <a href="/activity-log" class="active">◷ &nbsp; Activity Intelligence</a>
+        <a href="/admin-settings">⚙ &nbsp; Admin Settings</a>
+        <a href="/">⌂ &nbsp; Public Website</a>
+
+        <a href="/admin-logout"
+           onclick="return confirm('Are you sure you want to logout?');">
+           ↪ &nbsp; Logout
+        </a>
+    </nav>
+
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <div>
+            <strong>Security / Activity Monitoring</strong>
+            <p class="muted">Administrative audit workspace</p>
+        </div>
+
+        <div class="admin-tag">
+            ADMIN: {{ session.get('admin_username', 'Administrator') }}
+        </div>
+    </div>
+
+    <section class="hero">
+
+        <div class="eyebrow">NEWS AI / SECURITY INTELLIGENCE</div>
+
+        <h1>Activity Intelligence Center<span class="orange">.</span></h1>
+
+        <p>
+            Monitor administrative actions, review login records
+            and maintain a transparent history of system management.
+        </p>
+
+        <div class="status">
+            ● ACTIVITY MONITORING
+        </div>
+
+    </section>
+
+    <section class="stats">
+
+        <div class="stat">
+            <div class="stat-label">TOTAL RECORDED ACTIVITIES</div>
+            <h2 class="orange">{{ total_activities }}</h2>
+            <div class="muted">All recorded admin actions</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">ADMIN LOGIN EVENTS</div>
+            <h2 class="green">{{ total_logins }}</h2>
+            <div class="muted">Successful admin login records</div>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <h2>Administrative Audit Records</h2>
+                <p class="muted" style="font-size:12px;">
+                    Review and search recorded activities
+                </p>
+            </div>
+
+            <form action="/activity-log"
+                  method="GET"
+                  class="search-form">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search username or action..."
+                    value="{{ request.args.get('search', '') }}"
+                >
+
+                <button type="submit">Search</button>
+
+                <a href="/activity-log" class="btn btn-dark">Reset</a>
+
+            </form>
+
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>RECORD ID</th>
+                        <th>ADMINISTRATOR</th>
+                        <th>ACTIVITY</th>
+                        <th>DATE & TIME</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for activity in activities %}
+
+                    <tr>
+
+                        <td>#{{ activity['id'] }}</td>
+
+                        <td class="user-name">
+                            {{ activity['username'] }}
+                        </td>
+
+                        <td>
+                            {% if activity['action'] == 'Admin Login' %}
+                                <span class="activity-badge login-badge">
+                                    ● {{ activity['action'] }}
+                                </span>
+                            {% else %}
+                                <span class="activity-badge">
+                                    {{ activity['action'] }}
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ activity['activity_date'] }}</td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="4" class="empty">
+                            No activity records found.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="actions">
+
+            <a href="/download-activity-log" class="btn">
+                ↓ Download Activity CSV
+            </a>
+
+            <form action="/delete-activity-log"
+                  method="POST"
+                  onsubmit="return confirm('Are you sure you want to permanently delete all activity records?');">
+
+                <button type="submit" class="danger">
+                    Delete All Activities
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <div class="footer">
+        NEWS AI · ACTIVITY INTELLIGENCE CENTER · © 2026
+    </div>
+
+</main>
+
+</div>
+
+</body>
+</html>

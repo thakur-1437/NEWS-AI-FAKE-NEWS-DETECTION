@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Model Evaluation Lab | NEWS AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d1018;color:#edf0f8;font-family:Inter,sans-serif}
+a{text-decoration:none;color:inherit}
+.shell{max-width:1400px;margin:auto;padding:30px 4%}
+header{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid #252b3b}
+.brand{font-size:23px;font-weight:800;letter-spacing:-1px}
+.brand span{color:#9c82ff}
+.brand small{display:block;font:9px 'Space Mono',monospace;letter-spacing:2px;color:#858ba1;margin-top:4px}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{font-size:11px;color:#9299ac}
+nav a:hover,nav .active{color:#ad9aff}
+.hero{padding:55px 0 35px}
+.eyebrow{font:10px 'Space Mono',monospace;color:#a891ff;letter-spacing:2px}
+.hero h1{font-size:clamp(35px,5vw,56px);letter-spacing:-2px;margin:15px 0}
+.hero h1 span{color:#a891ff}
+.hero p{font-size:13px;color:#a1a8ba;line-height:1.8;max-width:680px}
+.section-label{font:10px 'Space Mono',monospace;letter-spacing:2px;color:#8d94a8;margin:35px 0 15px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.metric{padding:23px;background:#171c29;border:1px solid #2a3042;border-radius:8px}
+.metric small{font:10px 'Space Mono',monospace;color:#9ca4b9}
+.metric strong{display:block;font-size:32px;margin:17px 0 8px}
+.metric p{font-size:11px;color:#8992a8}
+.metric.primary{background:linear-gradient(145deg,#32275d,#1c1c38);border-color:#6553a8}
+.metric.primary strong{color:#c0adff}
+.panel-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:16px}
+.panel{background:#171c29;border:1px solid #2a3042;border-radius:8px;padding:24px}
+.panel h2{font-size:16px;margin-bottom:8px}
+.sub{font-size:11px;color:#929bb0;line-height:1.7}
+.matrix{width:100%;border-collapse:separate;border-spacing:7px;margin-top:18px}
+.matrix th{font:9px 'Space Mono',monospace;color:#9ba4b8;padding:9px}
+.matrix td{text-align:center;padding:22px 10px;border-radius:5px;background:#202a38}
+.matrix td.good{background:#174b3c;color:#86e7bd}
+.matrix td.bad{background:#502b39;color:#ff9db2}
+.matrix strong{font-size:24px;display:block}
+.matrix span{font-size:9px;display:block;margin-top:5px;opacity:.8}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:10px;color:#a1a9bb}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.good-dot{background:#55d6a1}.bad-dot{background:#fa819e}
+.score-row{margin-top:22px}
+.score-info{display:flex;justify-content:space-between;font-size:11px;margin-bottom:9px;color:#cbd0df}
+.track{height:8px;background:#282e3d;border-radius:20px;overflow:hidden}
+.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#7763db,#b19aff)}
+.score-note{font-size:10px;color:#8992a8;margin-top:7px}
+.data-bars{display:flex;gap:12px;margin-top:24px}
+.data-box{flex:1;padding:19px;background:#202536;border-radius:6px}
+.data-box strong{font-size:24px;display:block;margin-bottom:7px}
+.data-box small{font-size:10px;color:#9ba4b8}
+.data-box.train{border-bottom:3px solid #9b84ff}
+.data-box.test{border-bottom:3px solid #54d6a1}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.info{background:#171c29;border:1px solid #2a3042;padding:19px;border-radius:7px}
+.info small{font:9px 'Space Mono',monospace;color:#9b84ff;letter-spacing:1px}
+.info h3{font-size:14px;margin:12px 0 7px}
+.info p{font-size:11px;color:#9ba4b8;line-height:1.7}
+.notice{margin-top:18px;padding:22px;background:#211d31;border:1px solid #4b3e72;border-left:4px solid #a891ff;border-radius:5px}
+.notice h3{font-size:13px;color:#c4b5ff;margin-bottom:9px}
+.notice p{font-size:11px;color:#b4b6c9;line-height:1.8}
+footer{margin-top:50px;border-top:1px solid #252b3b;padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:9px 'Space Mono',monospace;color:#778097}
+footer strong{color:#a891ff}
+@media(max-width:850px){.metrics{grid-template-columns:repeat(2,1fr)}.panel-grid{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr}}
+@media(max-width:500px){.metrics{grid-template-columns:1fr}.data-bars{flex-direction:column}.shell{padding:20px 5%}}
+</style>
+</head>
+
+<body>
+<div class="shell">
+
+<header>
+    <div class="brand">NEWS AI<span>.</span>
+        <small>MODEL EVALUATION LAB</small>
+    </div>
+    <nav>
+        <a href="/">HOME</a>
+        <a href="/about">ABOUT</a>
+        <a href="/history">HISTORY</a>
+        <a href="/dashboard">DASHBOARD</a>
+        <a href="/performance" class="active">PERFORMANCE</a>
+        <a href="/admin">ADMIN</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">MACHINE LEARNING / MODEL ANALYTICS</div>
+    <h1>Inside the <span>Intelligence.</span></h1>
+    <p>
+        Explore the evaluation results of the NEWS AI classification model.
+        Review its testing accuracy, classification metrics, confusion matrix
+        and dataset distribution.
+    </p>
+</section>
+
+<div class="section-label">01 / PERFORMANCE OVERVIEW</div>
+
+<section class="metrics">
+    <div class="metric primary">
+        <small>TEST ACCURACY</small>
+        <strong>98.80%</strong>
+        <p>Held-out test dataset</p>
+    </div>
+    <div class="metric">
+        <small>TRAINING SAMPLES</small>
+        <strong>35,918</strong>
+        <p>Used to train the model</p>
+    </div>
+    <div class="metric">
+        <small>TEST SAMPLES</small>
+        <strong>8,980</strong>
+        <p>Used for model evaluation</p>
+    </div>
+    <div class="metric">
+        <small>TOTAL DATASET</small>
+        <strong>44,898</strong>
+        <p>Fake and real news articles</p>
+    </div>
+</section>
+
+<div class="section-label">02 / MODEL EVALUATION</div>
+
+<section class="panel-grid">
+
+    <div class="panel">
+        <h2>Confusion Matrix</h2>
+        <p class="sub">Actual labels compared with model predictions on the test set.</p>
+
+        <table class="matrix">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th colspan="2">PREDICTED LABEL</th>
+                </tr>
+                <tr>
+                    <th>ACTUAL</th>
+                    <th>FAKE</th>
+                    <th>REAL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th>FAKE</th>
+                    <td class="good"><strong>4,633</strong><span>Correct</span></td>
+                    <td class="bad"><strong>63</strong><span>Incorrect</span></td>
+                </tr>
+                <tr>
+                    <th>REAL</th>
+                    <td class="bad"><strong>45</strong><span>Incorrect</span></td>
+                    <td class="good"><strong>4,239</strong><span>Correct</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="legend">
+            <span><i class="dot good-dot"></i>Correct predictions</span>
+            <span><i class="dot bad-dot"></i>Incorrect predictions</span>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Classification Metrics</h2>
+        <p class="sub">Rounded summary of the model's test performance.</p>
+
+        <div class="score-row">
+            <div class="score-info"><span>Precision</span><strong>≈ 99%</strong></div>
+            <div class="track"><div class="fill" style="width:99%"></div></div>
+        </div>
+
+        <div class="score-row">
+            <div class="score-info"><span>Recall</span><strong>≈ 99%</strong></div>
+            <div class="track"><div class="fill" style="width:99%"></div></div>
+        </div>
+
+        <div class="score-row">
+            <div class="score-info"><span>F1-Score</span><strong>≈ 99%</strong></div>
+            <div class="track"><div class="fill" style="width:99%"></div></div>
+        </div>
+
+        <p class="score-note">Approximate rounded values for both classes.</p>
+    </div>
+
+</section>
+
+<div class="section-label">03 / DATASET DISTRIBUTION</div>
+
+<section class="panel">
+    <h2>Training and Testing Split</h2>
+    <p class="sub">Dataset division used during model development.</p>
+
+    <div class="data-bars">
+        <div class="data-box train">
+            <strong>35,918</strong>
+            <small>TRAINING DATA · 80%</small>
+        </div>
+        <div class="data-box test">
+            <strong>8,980</strong>
+            <small>TESTING DATA · 20%</small>
+        </div>
+    </div>
+</section>
+
+<div class="section-label">04 / MODEL ARCHITECTURE</div>
+
+<section class="info-grid">
+    <div class="info">
+        <small>01 / CLASSIFIER</small>
+        <h3>Logistic Regression</h3>
+        <p>Supervised machine learning algorithm used for binary text classification.</p>
+    </div>
+    <div class="info">
+        <small>02 / VECTORIZATION</small>
+        <h3>TF-IDF</h3>
+        <p>Converts news text into numerical features based on term importance.</p>
+    </div>
+    <div class="info">
+        <small>03 / APPLICATION</small>
+        <h3>Python + Flask</h3>
+        <p>Connects the trained model to a web application for user predictions.</p>
+    </div>
+</section>
+
+<section class="notice">
+    <h3>Evaluation Notes & Limitations</h3>
+    <p>
+        The reported accuracy is based on a held-out test split from the
+        available dataset. High test accuracy does not guarantee that every
+        article is correctly classified in real-world situations. The model
+        learns patterns from its training data and does not independently
+        verify facts or sources. Dataset quality, duplicates and changing
+        news patterns can affect performance. Predictions should be treated
+        as AI-assisted indicators, not definitive proof of misinformation.
+    </p>
+</section>
+
+<footer>
+    <div><strong>NEWS AI.</strong> / MODEL EVALUATION LAB</div>
+    <div>ML · NLP · TF-IDF · LOGISTIC REGRESSION</div>
+    <div>© 2026 NEWS AI</div>
+</footer>
+
+</div>
+</body>
+</html>

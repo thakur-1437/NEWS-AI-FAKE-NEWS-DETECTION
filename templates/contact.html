@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | NEWS AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#10131b;color:#f2f3fa;font-family:Inter,sans-serif}
+a{text-decoration:none;color:inherit}
+.shell{max-width:1200px;margin:auto;padding:30px 5%}
+header{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid #292e3d}
+.brand{font-size:24px;font-weight:800;letter-spacing:-1px}
+.brand span{color:#8c7bff}
+.brand small{display:block;font:9px 'Space Mono',monospace;color:#858da2;letter-spacing:2px;margin-top:4px}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{font-size:11px;color:#a3a9b9}
+nav a:hover{color:#a995ff}
+.hero{padding:65px 0 35px}
+.tag{font:10px 'Space Mono',monospace;color:#a995ff;letter-spacing:2px}
+.hero h1{font-size:clamp(38px,6vw,65px);letter-spacing:-2.5px;margin:17px 0}
+.hero h1 span{color:#a995ff}
+.hero p{color:#a1a9bb;font-size:13px;line-height:1.9;max-width:650px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:25px}
+.card{background:#191e2b;border:1px solid #30374b;border-radius:9px;padding:30px}
+.card h2{font-size:20px;margin-bottom:12px}
+.card>p{font-size:12px;color:#9fa8ba;line-height:1.8}
+.details{margin-top:28px}
+.detail{padding:17px 0;border-bottom:1px solid #30374b}
+.detail small{font:9px 'Space Mono',monospace;color:#9c8cff;letter-spacing:1.5px}
+.detail p{font-size:13px;margin-top:9px;color:#e0e2ec;overflow-wrap:anywhere}
+.detail a{color:#b2a2ff}
+.project{margin-top:20px;background:linear-gradient(130deg,#29234b,#191e2b);border:1px solid #554b81;border-radius:9px;padding:25px}
+.project small{font:10px 'Space Mono',monospace;color:#b6a8ff;letter-spacing:2px}
+.project h3{font-size:19px;margin:13px 0}
+.project p{font-size:12px;color:#c0c2d1;line-height:1.8}
+.form-group{margin-top:18px}
+label{display:block;font-size:11px;color:#c6cad7;margin-bottom:9px}
+input,textarea{width:100%;background:#111620;border:1px solid #343b4f;color:white;padding:13px;font-family:inherit;font-size:12px;outline:none;border-radius:5px}
+input:focus,textarea:focus{border-color:#9b87ff}
+textarea{height:125px;resize:vertical}
+button{margin-top:20px;background:#8069e7;color:white;border:0;padding:14px 20px;border-radius:5px;font-size:11px;font-weight:700;cursor:pointer}
+button:hover{background:#9b87ff}
+.note{margin-top:13px;color:#8992a7;font-size:10px;line-height:1.7}
+footer{margin-top:55px;border-top:1px solid #292e3d;padding-top:22px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font:9px 'Space Mono',monospace;color:#788197}
+footer strong{color:#a995ff}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.shell{padding:22px 5%}}
+</style>
+</head>
+
+<body>
+<div class="shell">
+
+<header>
+    <div class="brand">NEWS AI<span>.</span>
+        <small>CONNECT WITH THE PROJECT</small>
+    </div>
+    <nav>
+        <a href="/">HOME</a>
+        <a href="/about">ABOUT</a>
+        <a href="/dashboard">DASHBOARD</a>
+        <a href="/history">HISTORY</a>
+        <a href="/performance">PERFORMANCE</a>
+        <a href="/contact">CONTACT</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="tag">CONTACT / PROJECT INFORMATION</div>
+    <h1>Let's talk about<br><span>NEWS AI.</span></h1>
+    <p>
+        Have questions about the project, its machine learning model,
+        or its technology? Get in touch using the contact details below.
+    </p>
+</section>
+
+<section class="layout">
+
+    <div>
+        <div class="card">
+            <h2>Project Information</h2>
+            <p>
+                NEWS AI is an academic machine learning project focused on
+                fake news detection using Natural Language Processing
+                and text classification.
+            </p>
+
+            <div class="details">
+                <div class="detail">
+                    <small>PROJECT NAME</small>
+                    <p>NEWS AI — Fake News Detection</p>
+                </div>
+
+                <div class="detail">
+                    <small>TECHNOLOGY</small>
+                    <p>Python · Flask · Machine Learning · NLP</p>
+                </div>
+
+                <div class="detail">
+                    <small>CONTACT EMAIL</small>
+                    <p><a href="mailto:dthakur2807@gmail.com">dthakur2807@gmail.com</a></p>
+                </div>
+
+                <div class="detail">
+                    <small>PROJECT CATEGORY</small>
+                    <p>Academic Major Project · MCA</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="project">
+            <small>THE MISSION</small>
+            <h3>Think critically. Verify information.</h3>
+            <p>
+                Our goal is to demonstrate how machine learning can
+                analyse textual patterns and assist users in evaluating
+                news content. AI predictions are indicators, not
+                independent verification of facts.
+            </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Send a Message</h2>
+        <p>
+            Have a project-related question? Prepare an email using
+            this contact form.
+        </p>
+
+        <form action="mailto:dthakur2807@gmail.com"
+              method="POST" enctype="text/plain">
+
+            <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" name="Name" placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Your Email</label>
+                <input type="email" name="Email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Subject</label>
+                <input type="text" name="Subject" placeholder="What is your message about?" required>
+            </div>
+
+            <div class="form-group">
+                <label>Message</label>
+                <textarea name="Message" placeholder="Write your message..." required></textarea>
+            </div>
+
+            <button type="submit">PREPARE EMAIL ↗</button>
+        </form>
+
+        <p class="note">
+            This form uses your device's default email application.
+            It does not send messages directly through the website.
+        </p>
+    </div>
+
+</section>
+
+<footer>
+    <div><strong>NEWS AI.</strong> / CONTACT CENTER</div>
+    <div>MACHINE LEARNING · NLP · INTELLIGENCE</div>
+    <div>© 2026 NEWS AI</div>
+</footer>
+
+</div>
+</body>
+</html>

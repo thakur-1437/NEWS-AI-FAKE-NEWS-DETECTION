@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About NEWS AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,Arial,sans-serif;background:#080c18;color:#f8fafc}
+a{text-decoration:none}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:#0d1425;border-bottom:1px solid #26354d;position:sticky;top:0;z-index:10}
+.logo{font-size:26px;font-weight:800}.logo span{color:#38bdf8}
+nav{display:flex;gap:23px;flex-wrap:wrap}
+nav a{color:#aab7cc;font-size:13px}
+nav a:hover{color:#38bdf8}
+.hero{text-align:center;padding:85px 20px 65px;background:radial-gradient(ellipse at top,#12334a 0%,#080c18 65%)}
+.tag{color:#67e8f9;font-size:11px;letter-spacing:3px}
+h1{font-size:clamp(36px,6vw,58px);margin:18px 0}
+.gradient{background:linear-gradient(90deg,#38bdf8,#818cf8,#c084fc);background-clip:text;color:transparent}
+.hero p{max-width:720px;margin:auto;color:#a5b4c8;font-size:15px;line-height:1.9}
+.container{max-width:1120px;margin:auto;padding:35px 22px}
+.heading{text-align:center;margin:35px 0}
+.heading small{color:#38bdf8;letter-spacing:3px;font-size:11px}
+.heading h2{font-size:30px;margin:13px 0}
+.heading p{color:#94a3b8;font-size:13px;line-height:1.8}
+.intro{display:grid;grid-template-columns:1.2fr .8fr;gap:25px}
+.panel{background:linear-gradient(145deg,#131e35,#10182a);border:1px solid #293d5d;border-radius:16px;padding:28px}
+.panel h3{font-size:19px;margin-bottom:15px}
+.panel p{font-size:13px;line-height:1.9;color:#a5b4c8}
+.highlight{margin-top:18px;padding:17px;background:#0b263b;border-left:3px solid #38bdf8;border-radius:8px;color:#c9eaff;font-size:13px;line-height:1.8}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.stat{padding:20px;background:#0b1426;border:1px solid #293d5d;border-radius:12px}
+.stat strong{display:block;font-size:26px;color:#38bdf8;margin-bottom:8px}
+.stat span{font-size:11px;color:#94a3b8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.item{background:#111b30;border:1px solid #293d5d;border-radius:13px;padding:23px;transition:.3s}
+.item:hover{transform:translateY(-5px);border-color:#38bdf8}
+.icon{font-size:26px;margin-bottom:15px}
+.item h3{font-size:16px;margin-bottom:10px}
+.item p{font-size:12px;color:#94a3b8;line-height:1.8}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.step{background:#111b30;border:1px solid #293d5d;border-radius:12px;padding:22px}
+.number{font-size:27px;color:#38bdf8;font-weight:800}
+.step h3{font-size:15px;margin:13px 0}
+.step p{font-size:12px;color:#94a3b8;line-height:1.8}
+.architecture{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.arch{background:#102b40;border:1px solid #25617a;border-radius:10px;padding:17px;text-align:center;font-size:12px;font-weight:600}
+.arrow{color:#38bdf8;font-size:20px}
+.future{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.future div{padding:18px;background:#111b30;border:1px solid #293d5d;border-radius:11px;color:#cbd5e1;font-size:13px}
+.note{margin-top:30px;background:#1d1a12;border:1px solid #695024;border-radius:12px;padding:20px;color:#cbd5e1;font-size:12px;line-height:1.9}
+.note strong{color:#fbbf24}
+.cta{text-align:center;margin:50px 20px;padding:45px 20px;background:linear-gradient(120deg,#102c47,#27234d);border:1px solid #36547c;border-radius:17px}
+.cta h2{font-size:28px;margin-bottom:13px}
+.cta p{color:#b4c4db;font-size:13px;line-height:1.8;margin-bottom:23px}
+.btn{display:inline-block;background:linear-gradient(90deg,#0284c7,#6366f1);padding:14px 23px;color:white;border-radius:9px;font-size:13px;font-weight:700}
+footer{text-align:center;padding:30px;border-top:1px solid #26354d;color:#8293ae;font-size:12px;line-height:2}
+footer strong{color:#38bdf8;font-size:22px}
+@media(max-width:700px){header{flex-direction:column;align-items:flex-start}.intro{grid-template-columns:1fr}.heading h2{font-size:25px}.architecture{flex-direction:column}.arrow{transform:rotate(90deg)}}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NEWS<span>AI.</span></div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/history">History</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/performance">Performance</a>
+        <a href="/admin">Admin</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="tag">DISCOVER THE TECHNOLOGY</div>
+    <h1>Behind the <span class="gradient">Intelligence.</span></h1>
+    <p>
+        NEWS AI is a Machine Learning and Natural Language Processing
+        project designed to analyse news articles and classify them
+        as Fake News or Real News based on patterns learned from data.
+    </p>
+</section>
+
+<main class="container">
+
+    <div class="heading">
+        <small>OUR PROJECT</small>
+        <h2>What is NEWS AI?</h2>
+        <p>Understanding the purpose and vision behind the platform.</p>
+    </div>
+
+    <div class="intro">
+        <div class="panel">
+            <h3>Building a Smarter Way to Analyse News</h3>
+            <p>
+                The rapid growth of digital media has made news easier
+                to access and share. However, misleading information
+                can also spread quickly.
+            </p>
+            <p style="margin-top:13px">
+                NEWS AI explores how Machine Learning and Natural
+                Language Processing can help analyse written news.
+                Users submit an article, and the trained model predicts
+                whether its text resembles Fake News or Real News
+                patterns in the training dataset.
+            </p>
+            <div class="highlight">
+                Our objective: demonstrate how AI can support news
+                analysis through automated text classification.
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Project at a Glance</h3>
+            <div class="stat-grid">
+                <div class="stat"><strong>44,898</strong><span>Dataset Articles</span></div>
+                <div class="stat"><strong>98.80%</strong><span>Test Accuracy</span></div>
+                <div class="stat"><strong>2</strong><span>News Categories</span></div>
+                <div class="stat"><strong>ML + NLP</strong><span>Core Technology</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="heading">
+        <small>TECHNOLOGY STACK</small>
+        <h2>Technologies Powering NEWS AI</h2>
+        <p>Tools and technologies used to develop the system.</p>
+    </div>
+
+    <div class="grid">
+        <div class="item">
+            <div class="icon">🐍</div>
+            <h3>Python</h3>
+            <p>Core programming language used for model development and backend processing.</p>
+        </div>
+        <div class="item">
+            <div class="icon">🧠</div>
+            <h3>Scikit-learn</h3>
+            <p>Used to build and evaluate the Logistic Regression classification model.</p>
+        </div>
+        <div class="item">
+            <div class="icon">📝</div>
+            <h3>Natural Language Processing</h3>
+            <p>Processes written language to prepare text for machine learning.</p>
+        </div>
+        <div class="item">
+            <div class="icon">📊</div>
+            <h3>TF-IDF</h3>
+            <p>Converts article text into numerical features for model analysis.</p>
+        </div>
+        <div class="item">
+            <div class="icon">🌐</div>
+            <h3>Flask</h3>
+            <p>Connects the machine learning model with the web application.</p>
+        </div>
+        <div class="item">
+            <div class="icon">🗄️</div>
+            <h3>SQLite</h3>
+            <p>Stores prediction history and administrative activity records.</p>
+        </div>
+    </div>
+
+    <div class="heading">
+        <small>WORKING PROCESS</small>
+        <h2>How NEWS AI Works</h2>
+        <p>Four main stages take an article from submission to prediction.</p>
+    </div>
+
+    <div class="steps">
+        <div class="step">
+            <div class="number">01</div>
+            <h3>Article Submission</h3>
+            <p>The user enters a news article through the website.</p>
+        </div>
+        <div class="step">
+            <div class="number">02</div>
+            <h3>Text Vectorization</h3>
+            <p>TF-IDF transforms the article into numerical features.</p>
+        </div>
+        <div class="step">
+            <div class="number">03</div>
+            <h3>Model Prediction</h3>
+            <p>Logistic Regression analyses the extracted text features.</p>
+        </div>
+        <div class="step">
+            <div class="number">04</div>
+            <h3>Result Display</h3>
+            <p>The website displays the predicted category and model confidence.</p>
+        </div>
+    </div>
+
+    <div class="heading">
+        <small>SYSTEM DESIGN</small>
+        <h2>Project Architecture</h2>
+        <p>The main flow of information through the NEWS AI application.</p>
+    </div>
+
+    <div class="panel">
+        <div class="architecture">
+            <div class="arch">User<br>Article</div>
+            <div class="arrow">→</div>
+            <div class="arch">Flask<br>Application</div>
+            <div class="arrow">→</div>
+            <div class="arch">TF-IDF<br>Vectorizer</div>
+            <div class="arrow">→</div>
+            <div class="arch">ML Model</div>
+            <div class="arrow">→</div>
+            <div class="arch">Prediction<br>Result</div>
+        </div>
+    </div>
+
+    <div class="heading">
+        <small>FUTURE DEVELOPMENT</small>
+        <h2>What's Next for NEWS AI?</h2>
+        <p>Potential improvements that could extend the project.</p>
+    </div>
+
+    <div class="future">
+        <div>✦ Real-time news source integration</div>
+        <div>✦ Advanced NLP and transformer models</div>
+        <div>✦ Multilingual news classification</div>
+        <div>✦ Improved dataset quality and diversity</div>
+        <div>✦ Independent fact-checking source integration</div>
+        <div>✦ Model monitoring and continuous evaluation</div>
+    </div>
+
+    <div class="note">
+        <strong>Important Project Limitation</strong><br>
+        NEWS AI is a text classification system, not a complete
+        fact-checking service. Its predictions depend on patterns
+        learned from its dataset and may be incorrect, especially
+        for unfamiliar topics or new information. Test accuracy
+        does not guarantee real-world accuracy.
+    </div>
+
+    <div class="cta">
+        <h2>Experience NEWS AI</h2>
+        <p>Explore the system and analyse a news article using our trained model.</p>
+        <a href="/" class="btn">Try NEWS AI →</a>
+    </div>
+
+</main>
+
+<footer>
+    <strong>NEWS AI.</strong>
+    <p>Intelligent News Analysis Platform</p>
+    <p>Machine Learning · NLP · Flask</p>
+    <p>© 2026 NEWS AI. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

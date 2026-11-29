@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intelligence Archive | NEWS AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#100d10;color:#f4edf0;font-family:'DM Sans',sans-serif}
+a{text-decoration:none;color:inherit}
+.shell{max-width:1450px;margin:auto;padding:30px 4%}
+
+/* HEADER */
+header{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-bottom:23px;border-bottom:1px solid #38262d}
+.brand{font-size:25px;font-weight:800;letter-spacing:-1.3px}
+.brand span{color:#f05270}
+.brand small{display:block;font-family:'DM Mono',monospace;color:#9b7b84;font-size:9px;letter-spacing:3px;margin-top:4px}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-size:12px;color:#ad9ca3}
+nav a:hover,nav a.active{color:#ff718b}
+
+/* HERO */
+.hero{padding:58px 0 35px}
+.eyebrow{font-family:'DM Mono',monospace;color:#f05270;font-size:10px;letter-spacing:3px}
+.hero h1{font-size:clamp(35px,5vw,57px);letter-spacing:-2.5px;margin:15px 0 12px}
+.hero h1 span{color:#f05270}
+.hero p{color:#a9949c;font-size:13px;line-height:1.8;max-width:650px}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{padding:23px;background:#1a1418;border:1px solid #463039;position:relative;overflow:hidden}
+.stat:first-child{background:#632438;border-color:#a83a58}
+.stat small{font-family:'DM Mono',monospace;color:#c9abb4;font-size:10px;letter-spacing:1.5px}
+.stat strong{display:block;font-size:37px;margin:17px 0 7px;letter-spacing:-1px}
+.stat p{color:#bca6ae;font-size:11px}
+.stat-icon{position:absolute;right:20px;top:18px;font-size:22px;opacity:.7}
+
+/* ARCHIVE TOOLBAR */
+.toolbar{margin-top:38px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.toolbar h2{font-size:19px}
+.toolbar small{display:block;color:#9a858d;font-size:11px;margin-top:6px}
+.search-form{display:flex;gap:9px;flex-wrap:wrap}
+.search-form input{width:260px;max-width:100%;background:#1a1418;border:1px solid #513440;color:white;padding:12px 14px;outline:none;font-family:inherit;border-radius:3px}
+.search-form input:focus{border-color:#f05270}
+.btn{padding:12px 17px;border:1px solid #b53c5b;background:#792c43;color:white;cursor:pointer;font-family:inherit;font-size:11px;font-weight:700;border-radius:3px}
+.btn:hover{background:#a73756}
+.reset{background:#21181d;border-color:#49343d;color:#c9b6bd}
+
+/* TABLE */
+.archive{margin-top:20px;background:#171216;border:1px solid #463039}
+.archive-top{padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid #38262d}
+.archive-top h3{font-size:14px}
+.archive-top span{font-family:'DM Mono',monospace;color:#e66b82;font-size:10px}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:750px}
+th{padding:16px 18px;text-align:left;background:#21181d;color:#a88d97;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.3px}
+td{padding:18px;border-top:1px solid #30232a;font-size:11px;color:#d4c4ca;vertical-align:middle}
+tr:hover td{background:#20171c}
+.id{font-family:'DM Mono',monospace;color:#e66b82}
+.article{max-width:520px;line-height:1.8;color:#eee2e6}
+.badge{display:inline-block;padding:7px 10px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.5px}
+.fake{background:#49212e;color:#ff8398}
+.real{background:#173a2d;color:#79d6a1}
+.empty{text-align:center;padding:35px;color:#9a858d}
+
+/* BOTTOM */
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-top:22px}
+.export{display:flex;gap:10px;flex-wrap:wrap}
+.export a{padding:12px 16px;border:1px solid #8b344d;color:#f27b92;font-size:11px;font-weight:700}
+.export a:hover{background:#68273c;color:white}
+.delete-btn{padding:12px 16px;border:1px solid #87404b;background:#351c22;color:#ff8997;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
+.delete-btn:hover{background:#57252f}
+footer{margin-top:55px;padding-top:23px;border-top:1px solid #38262d;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#826e76;font-family:'DM Mono',monospace;font-size:10px;line-height:1.8}
+footer strong{color:#f05270}
+
+@media(max-width:750px){
+.shell{padding:22px 5%}
+.stats{grid-template-columns:1fr}
+.search-form{width:100%}
+.search-form input{flex:1;width:100%}
+.toolbar{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<div class="shell">
+
+<header>
+    <div class="brand">
+        NEWS AI<span>.</span>
+        <small>INTELLIGENCE ARCHIVE</small>
+    </div>
+
+    <nav>
+        <a href="/">HOME</a>
+        <a href="/about">ABOUT</a>
+        <a href="/dashboard">DASHBOARD</a>
+        <a href="/performance">PERFORMANCE</a>
+        <a href="/history" class="active">ARCHIVE</a>
+        <a href="/admin">ADMIN</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">RECORD MANAGEMENT / 01</div>
+    <h1>The <span>Intelligence</span><br>Archive.</h1>
+    <p>
+        A centralized record of previously analysed news articles.
+        Search, review and export historical AI classification results
+        from the NEWS AI platform.
+    </p>
+</section>
+
+<!-- STATISTICS -->
+
+<section class="stats">
+
+    <div class="stat">
+        <div class="stat-icon">▤</div>
+        <small>TOTAL RECORDS</small>
+        <strong>{{ total }}</strong>
+        <p>Articles stored in the archive</p>
+    </div>
+
+    <div class="stat">
+        <div class="stat-icon">◈</div>
+        <small>FAKE NEWS PREDICTIONS</small>
+        <strong>{{ fake_count }}</strong>
+        <p>Records classified as Fake News</p>
+    </div>
+
+    <div class="stat">
+        <div class="stat-icon">◇</div>
+        <small>REAL NEWS PREDICTIONS</small>
+        <strong>{{ real_count }}</strong>
+        <p>Records classified as Real News</p>
+    </div>
+
+</section>
+
+<!-- SEARCH -->
+
+<section class="toolbar">
+
+    <div>
+        <h2>Article Repository</h2>
+        <small>Search and review stored classification records</small>
+    </div>
+
+    <form class="search-form" method="GET" action="/history">
+
+        <input
+            type="text"
+            name="search"
+            value="{{ search }}"
+            placeholder="Search news articles..."
+        >
+
+        <button type="submit" class="btn">SEARCH ↗</button>
+
+        <a href="/history" class="btn reset">RESET</a>
+
+    </form>
+
+</section>
+
+<!-- RECORD TABLE -->
+
+<section class="archive">
+
+    <div class="archive-top">
+        <h3>Classification Records</h3>
+        <span>DATABASE / NEWS_HISTORY</span>
+    </div>
+
+    <div class="table-scroll">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>RECORD ID</th>
+                    <th>NEWS ARTICLE</th>
+                    <th>AI PREDICTION</th>
+                    <th>DATE & TIME</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for record in records %}
+
+                <tr>
+
+                    <td class="id">#{{ record.id }}</td>
+
+                    <td class="article">
+                        {{ record.news[:160] }}{% if record.news|length > 160 %}...{% endif %}
+                    </td>
+
+                    <td>
+                        {% if record.prediction == 'Fake News' %}
+                            <span class="badge fake">FAKE NEWS</span>
+                        {% else %}
+                            <span class="badge real">REAL NEWS</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ record.date }}</td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="4" class="empty">
+                        No matching records found in the archive.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- ACTIONS -->
+
+<div class="bottom">
+
+    <div class="export">
+        <a href="/download-history">EXPORT CSV ↓</a>
+    </div>
+
+    <form method="POST" action="/delete-history"
+          onsubmit="return confirm('Are you sure you want to permanently delete all prediction history?');">
+
+        <button type="submit" class="delete-btn">
+            DELETE ALL RECORDS ×
+        </button>
+
+    </form>
+
+</div>
+
+<footer>
+    <div><strong>NEWS AI.</strong> / INTELLIGENCE ARCHIVE</div>
+    <div>RECORD MANAGEMENT · CLASSIFICATION HISTORY</div>
+    <div>© 2026 NEWS AI</div>
+</footer>
+
+</div>
+
+</body>
+</html>

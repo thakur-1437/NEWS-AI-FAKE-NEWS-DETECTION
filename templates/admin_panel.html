@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEWS AI | Command Center</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f0e9;
+    color: #171717;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: #171717;
+    color: white;
+    padding: 28px 18px;
+    flex-shrink: 0;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.brand span {
+    color: #ff7139;
+}
+
+.sidebar small {
+    color: #888;
+}
+
+.side-title {
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 38px 10px 15px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 13px 14px;
+    margin: 7px 0;
+    color: #ccc;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #ff7139;
+    color: white;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.topbar p {
+    color: #777;
+    margin: 5px 0;
+}
+
+.admin-tag {
+    background: #171717;
+    color: white;
+    padding: 12px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h1 {
+    font-size: 32px;
+    margin: 0 0 8px;
+}
+
+.heading p {
+    color: #777;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.stat {
+    background: white;
+    padding: 24px;
+    border: 1px solid #e7e1d7;
+    border-radius: 12px;
+}
+
+.stat small {
+    color: #777;
+    font-size: 12px;
+}
+
+.stat h2 {
+    font-size: 34px;
+    margin: 13px 0 0;
+}
+
+.orange { color: #f06432; }
+.green { color: #16845a; }
+.dark { color: #171717; }
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e7e1d7;
+    margin-bottom: 25px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.panel-heading h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.search-form {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.search-form input {
+    padding: 11px 14px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    min-width: 220px;
+}
+
+button, .button {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 7px;
+    background: #171717;
+    color: white;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+button:hover, .button:hover {
+    background: #f06432;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th {
+    text-align: left;
+    padding: 14px 12px;
+    background: #f6f4ef;
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.article {
+    max-width: 380px;
+    line-height: 1.5;
+}
+
+.badge {
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.fake {
+    background: #ffe4df;
+    color: #d34428;
+}
+
+.real {
+    background: #dff5e9;
+    color: #16845a;
+}
+
+.delete-btn {
+    background: #fff0ec;
+    color: #d34428;
+    border: 1px solid #ffd1c5;
+}
+
+.delete-btn:hover {
+    background: #d34428;
+    color: white;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.pagination a {
+    padding: 9px 13px;
+    background: #f3f0e9;
+    color: #171717;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.pagination a.current {
+    background: #f06432;
+    color: white;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #777;
+}
+
+.footer {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    padding: 20px;
+}
+
+@media(max-width: 850px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .side-title {
+        margin-top: 20px;
+    }
+
+    .main {
+        padding: 18px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+    <div class="brand">NEWS<span>AI.</span></div>
+    <small>ADMIN COMMAND CENTER</small>
+
+    <div class="side-title">WORKSPACE</div>
+
+    <nav>
+        <a href="/admin-panel" class="active">▦ &nbsp; Overview</a>
+        <a href="/dashboard">◫ &nbsp; Analytics</a>
+        <a href="/history">▤ &nbsp; Prediction History</a>
+    </nav>
+
+    <div class="side-title">MANAGEMENT</div>
+
+    <nav>
+        <a href="/activity-log">◷ &nbsp; Activity Log</a>
+        <a href="/admin-settings">⚙ &nbsp; Admin Settings</a>
+        <a href="/">⌂ &nbsp; Public Website</a>
+        <a href="/admin-logout"
+           onclick="return confirm('Are you sure you want to logout?');">
+           ↪ &nbsp; Logout
+        </a>
+    </nav>
+
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <div>
+            <strong>Administration / Overview</strong>
+            <p>NEWS AI management workspace</p>
+        </div>
+
+        <div class="admin-tag">
+            ADMIN: {{ session.get('admin_username', 'Administrator') }}
+        </div>
+    </div>
+
+    <section class="heading">
+        <h1>Command Center<span class="orange">.</span></h1>
+        <p>Monitor, manage and review news classification activity.</p>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat">
+            <small>TOTAL ANALYSED ARTICLES</small>
+            <h2 class="dark">{{ total }}</h2>
+        </div>
+
+        <div class="stat">
+            <small>FAKE NEWS DETECTED</small>
+            <h2 class="orange">{{ fake_count }}</h2>
+        </div>
+
+        <div class="stat">
+            <small>REAL NEWS DETECTED</small>
+            <h2 class="green">{{ real_count }}</h2>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2>Article Management</h2>
+                <p style="color:#888;font-size:12px;">
+                    {{ search_count }} matching records
+                </p>
+            </div>
+
+            <form action="/admin-panel" method="GET" class="search-form">
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search articles..."
+                    value="{{ search }}"
+                >
+
+                <button type="submit">Search</button>
+
+                <a href="/admin-panel" class="button">Reset</a>
+            </form>
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>News Article</th>
+                        <th>Prediction</th>
+                        <th>Date & Time</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for record in records %}
+
+                    <tr>
+                        <td>
+                            {{ (page - 1) * 10 + loop.index }}
+                        </td>
+
+                        <td class="article">
+                            {{ record['news'][:100] }}
+                            {% if record['news']|length > 100 %}...{% endif %}
+                        </td>
+
+                        <td>
+                            {% if record['prediction'] == 'Fake News' %}
+                                <span class="badge fake">FAKE NEWS</span>
+                            {% else %}
+                                <span class="badge real">REAL NEWS</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ record['date'] }}</td>
+
+                        <td>
+                            <form
+                                action="/delete-record/{{ record['id'] }}"
+                                method="POST"
+                                onsubmit="return confirm('Delete this article permanently?');"
+                            >
+                                <button type="submit" class="delete-btn">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="5" class="empty">
+                            No articles found.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="pagination">
+
+            {% if page > 1 %}
+                <a href="/admin-panel?page={{ page - 1 }}&search={{ search|urlencode }}">
+                    Previous
+                </a>
+            {% endif %}
+
+            <a class="current">
+                Page {{ page }} of {{ total_pages }}
+            </a>
+
+            {% if page < total_pages %}
+                <a href="/admin-panel?page={{ page + 1 }}&search={{ search|urlencode }}">
+                    Next
+                </a>
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    <div class="footer">
+        NEWS AI · ADMIN COMMAND CENTER · © 2026
+    </div>
+
+</main>
+
+</div>
+
+</body>
+</html>

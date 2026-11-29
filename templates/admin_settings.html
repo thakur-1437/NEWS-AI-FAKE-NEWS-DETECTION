@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Settings | NEWS AI</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        .settings-box {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #172944;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+        }
+
+        input {
+            width: 95%;
+            padding: 12px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 7px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #0284c7;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #38bdf8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="settings-box">
+
+    <h1>NEWS AI</h1>
+    <h2>Admin Settings</h2>
+
+    <form action="/admin-settings" method="POST">
+
+        <label>New Username</label>
+        <input type="text" name="username"
+               placeholder="Enter new username" required>
+
+        <label>New Password</label>
+        <input type="password" name="password"
+               placeholder="Enter new password" required>
+
+        <label>Confirm New Password</label>
+        <input type="password" name="confirm_password"
+               placeholder="Confirm new password" required>
+
+        <button type="submit">Update Account</button>
+
+    </form>
+
+    <br>
+    <a href="/admin-panel">Back to Admin Panel</a>
+
+</div>
+
+</body>
+</html>
