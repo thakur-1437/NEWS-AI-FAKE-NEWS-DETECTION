@@ -1,0 +1,20 @@
+# NEWS AI – Project Summary
+
+NEWS AI is a Machine Learning-based Fake News Detection System developed using Python and Natural Language Processing (NLP).
+
+The system identifies whether a news article is real or fake by analysing its text using a trained machine learning model.
+
+The website provides a user-friendly dashboard where users can check news predictions and view prediction history.
+
+## Technologies Used
+- Python
+- Machine Learning
+- Natural Language Processing (NLP)
+- Flask
+- HTML
+- CSS
+- JavaScript
+- SQLite
+
+## Objective
+To help users identify misleading information and promote awareness of fake news using Artificial Intelligence and Machine Learning.
