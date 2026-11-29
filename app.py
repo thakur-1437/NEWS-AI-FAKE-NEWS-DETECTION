@@ -90,7 +90,41 @@ def explain_prediction(news_text, predicted_class, top_n=8):
 
     return explanations[:top_n]
 
-@app.route("/")
+from flask import render_template, request, redirect, url_for, flash
+
+@app.route("/", methods=["GET", "POST"])
+def home():
+    prediction = None
+    confidence = None
+    news_text = ""
+
+    if request.method == "POST":
+        news_text = request.form.get("news", "").strip()
+
+        if not news_text:
+            flash("Please enter news text to analyze.", "warning")
+            return render_template("index.html")
+
+        try:
+            # Use your existing trained model and vectorizer
+            transformed_text = vectorization.transform([news_text])
+            result = model.predict(transformed_text)[0]
+
+            prediction = "REAL NEWS" if int(result) == 1 else "FAKE NEWS"
+
+            if hasattr(model, "predict_proba"):
+                probabilities = model.predict_proba(transformed_text)[0]
+                confidence = round(float(max(probabilities)) * 100, 2)
+
+        except Exception as e:
+            flash(f"Prediction error: {str(e)}", "danger")
+
+    return render_template(
+        "index.html",
+        prediction=prediction,
+        confidence=confidence,
+        news_text=news_text
+    )
 def home():
     return render_template(
         "index.html",
@@ -103,66 +137,7 @@ def home():
     confidence=confidence
 )
 
-@app.route("/predict", methods=["POST"])
-def predict():
 
-    news = request.form.get("news", "").strip()
-
-    if not news:
-        return render_template(
-            "index.html",
-            prediction=None,
-            confidence=None,
-            explanations=[]
-        )
-
-    # Convert news into TF-IDF features
-    transformed_news = vectorizer.transform([news])
-
-    # Make prediction
-    predicted_class = model.predict(transformed_news)[0]
-
-    if int(predicted_class) == 0:
-        prediction = "Fake News"
-    else:
-        prediction = "Real News"
-
-    # Calculate prediction confidence
-    probabilities = model.predict_proba(transformed_news)[0]
-    confidence = round(float(max(probabilities)) * 100, 2)
-
-    # Generate Explainable AI results
-    explanations = explain_prediction(
-        news,
-        predicted_class,
-        top_n=8
-    )
-
-    # Save prediction in database
-    conn = sqlite3.connect("news_history.db")
-
-    conn.execute(
-        """
-        INSERT INTO history (news, prediction, date)
-        VALUES (?, ?, ?)
-        """,
-        (
-            news,
-            prediction,
-            datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        )
-    )
-
-    conn.commit()
-    conn.close()
-
-    # Display prediction and explanation
-    return render_template(
-        "index.html",
-        prediction=prediction,
-        confidence=confidence,
-        explanations=explanations
-    )
 @app.route("/about")
 def about():
     return render_template("about.html")
@@ -996,6 +971,38 @@ def performance():
 @app.route("/contact")
 def contact():
     return render_template("contact.html")
+
+@app.route("/predict", methods=["GET", "POST"])
+def predict():
+    result = None
+    news_text = ""
+
+    if request.method == "POST":
+        news_text = request.form.get("news", "").strip()
+
+        if news_text:
+            try:
+                # Convert news into numerical features
+                transformed_news = vectorizer.transform([news_text])
+
+                # Predict using trained ML model
+                prediction = model.predict(transformed_news)[0]
+
+                # Common Fake/True dataset labels:
+                # 0 = FAKE, 1 = REAL
+                if str(prediction).lower() in ["1", "true", "real"]:
+                    result = "REAL"
+                else:
+                    result = "FAKE"
+
+            except Exception as e:
+                result = "Prediction error: " + str(e)
+
+    return render_template(
+        "predict.html",
+        result=result,
+        news_text=news_text
+    )
     
 if __name__ == "__main__":
 

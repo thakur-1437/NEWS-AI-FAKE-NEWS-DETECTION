@@ -371,20 +371,14 @@ tr:hover td {
                 </p>
             </div>
 
-            <form action="/history" method="GET" class="search-form">
+        <form action="/predict" method="POST">
+    <textarea
+        name="news"
+        placeholder="Paste news article here..."
+        required></textarea>
 
-                <input
-                    type="text"
-                    name="search"
-                    value="{{ search }}"
-                    placeholder="Search news articles..."
-                >
-
-                <button type="submit">Search</button>
-
-                <a href="/history" class="btn btn-secondary">Reset</a>
-
-            </form>
+    <button type="submit">Analyze News</button>
+</form>
 
         </div>
 
